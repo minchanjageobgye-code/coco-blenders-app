@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+android { namespace 'kr.coco.app'; compileSdk 35
+ defaultConfig { applicationId 'kr.coco.app'; minSdk 23; targetSdk 35; versionCode 1; versionName '1.0' }
+ flavorDimensions 'role'
+ productFlavors { customer { dimension 'role'; applicationIdSuffix '.customer'; manifestPlaceholders=[appLabel:'COCO 손님']; buildConfigField 'boolean','ADMIN','false' }; owner { dimension 'role'; applicationIdSuffix '.owner'; manifestPlaceholders=[appLabel:'COCO 사장님']; buildConfigField 'boolean','ADMIN','true' } }
+ buildFeatures { buildConfig true }
+}
